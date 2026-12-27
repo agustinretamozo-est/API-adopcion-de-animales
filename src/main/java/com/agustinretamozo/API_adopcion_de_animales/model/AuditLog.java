@@ -1,6 +1,7 @@
 package com.agustinretamozo.API_adopcion_de_animales.model;
 
 import java.sql.Date;
+import java.time.LocalDate;
 
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -18,10 +19,15 @@ public class AuditLog {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private long id;
+    // Tipo de entidad que se audito, por ejemplo una adopcion para aprobar o
+    // rechazarla o un animal para marcarlo como adoptado
     private String entity_type;
     private long entity_id;
+    // La accion que se realizo en la auditoria, por ejemplo APPROVED si se aprobo
+    // una adopcion o CREATED si se se creo una adopcion
     private String action;
-    private double payload_summary;
-    private Date created_at;
+
+    private String payload_summary;
+    private LocalDate created_at;
 
 }
