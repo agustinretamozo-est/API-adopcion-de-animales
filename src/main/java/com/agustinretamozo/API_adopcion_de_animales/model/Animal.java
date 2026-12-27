@@ -6,6 +6,8 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
 import jakarta.validation.constraints.NotNull;
 import lombok.Builder;
 import lombok.Getter;
@@ -25,5 +27,7 @@ public class Animal {
     private int age;
     private String status;
     private Date created_at;
-
+    @ManyToOne
+    @JoinColumn(name = "foster_home_id")
+    private FosterHome hogar_de_transito;
 }

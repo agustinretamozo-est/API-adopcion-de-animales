@@ -1,6 +1,6 @@
 package com.agustinretamozo.API_adopcion_de_animales.model;
 
-import java.sql.Date;
+import java.time.LocalDate;
 
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -23,6 +23,6 @@ public class Adoption {
     private long animal_id;
     private long adopter_id;
     private String status;
-    private Date submitted_at;
-    private Date decided_at;
+    private LocalDate submitted_at;
+    private LocalDate decided_at;
 }
