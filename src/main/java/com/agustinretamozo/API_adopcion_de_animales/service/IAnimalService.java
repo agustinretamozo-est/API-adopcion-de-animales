@@ -8,5 +8,5 @@ import com.agustinretamozo.API_adopcion_de_animales.dto.AnimalResponseDTO;
 public interface IAnimalService {
     List<AnimalResponseDTO> traerAnimales();
 
-    void crearAnimal(AnimalRequestDTO animalDto, Long id);
+    AnimalResponseDTO crearAnimal(AnimalRequestDTO animalDto);
 }

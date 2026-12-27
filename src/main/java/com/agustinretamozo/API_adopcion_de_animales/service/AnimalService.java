@@ -7,6 +7,7 @@ import org.springframework.stereotype.Service;
 
 import com.agustinretamozo.API_adopcion_de_animales.dto.AnimalRequestDTO;
 import com.agustinretamozo.API_adopcion_de_animales.dto.AnimalResponseDTO;
+import com.agustinretamozo.API_adopcion_de_animales.mapper.Mapper;
 import com.agustinretamozo.API_adopcion_de_animales.model.Animal;
 import com.agustinretamozo.API_adopcion_de_animales.repository.AnimalRepository;
 
@@ -24,7 +25,7 @@ public class AnimalService implements IAnimalService {
     }
 
     @Override
-    public AnimalResponseDTO crearAnimal(AnimalRequestDTO animalDto, Long id) {
+    public AnimalResponseDTO crearAnimal(AnimalRequestDTO animalDto) {
         if (animalRepository.existsByNameIgnoreCaseAndSpeciesIgnoreCase(
                 animalDto.name(), animalDto.species())) {
             throw new Exception("El animal ya esta registrado");

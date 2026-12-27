@@ -12,6 +12,7 @@ import org.springframework.cglib.core.Local;
 import org.springframework.stereotype.Service;
 
 import com.agustinretamozo.API_adopcion_de_animales.dto.AdoptionResponseDTO;
+import com.agustinretamozo.API_adopcion_de_animales.mapper.Mapper;
 import com.agustinretamozo.API_adopcion_de_animales.model.Adopter;
 import com.agustinretamozo.API_adopcion_de_animales.model.Adoption;
 import com.agustinretamozo.API_adopcion_de_animales.model.Animal;
