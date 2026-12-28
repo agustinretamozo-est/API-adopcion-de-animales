@@ -28,7 +28,7 @@ public class AnimalService implements IAnimalService {
     public AnimalResponseDTO crearAnimal(AnimalRequestDTO animalDto) {
         if (animalRepository.existsByNameIgnoreCaseAndSpeciesIgnoreCase(
                 animalDto.name(), animalDto.species())) {
-            throw new Exception("El animal ya esta registrado");
+            throw new IllegalStateException("El animal ya esta registrado");
         }
         Animal animal = Animal.builder()
                 .name(animalDto.name())

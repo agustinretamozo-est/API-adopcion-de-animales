@@ -24,8 +24,8 @@ public class FosterHomeService implements IFosterHomeService {
     public boolean ubicarAnimalEnHogar(Long animal_id) {
         Animal animal = animalRepository.findById(animal_id)
                 .orElseThrow(() -> new EntityNotFoundException("El animal no existe"));
-        if (animal.getHogar_de_transito() != null) {
-            throw new IllegalStateException("El animal ya tiene un hogar asignado");
+        if ("ADOPTED".equals(animal.getStatus())) {
+            throw new IllegalStateException("No se puede asignar hogar a un animal adoptado");
         }
 
         FosterHome hogar = fosterHomeRepository
