@@ -2,13 +2,14 @@ package com.agustinretamozo.API_adopcion_de_animales.service;
 
 import com.agustinretamozo.API_adopcion_de_animales.repository.AuditLogRepository;
 
+import jakarta.persistence.EntityNotFoundException;
 import jakarta.transaction.Transactional;
 
 import java.time.LocalDate;
 import java.util.List;
+import java.util.Objects;
 
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.cglib.core.Local;
 import org.springframework.stereotype.Service;
 
 import com.agustinretamozo.API_adopcion_de_animales.dto.AdoptionResponseDTO;
@@ -41,13 +42,12 @@ public class AdoptionService implements IAdoptionService {
         @Override
         public AdoptionResponseDTO crearSolicitudAdopcion(Long animal_id, Long adopter_id) {
                 Animal animal = animalRepository.findById(animal_id)
-                                .orElseThrow(() -> new Exception("Animal no encontrado"));
+                                .orElseThrow(() -> new EntityNotFoundException("Animal no encontrado"));
                 Adopter adopter = adopterRepository.findById(adopter_id)
-                                .orElseThrow(() -> new Exception("Adopter no encontrado"));
+                                .orElseThrow(() -> new EntityNotFoundException("Adopter no encontrado"));
 
-                if (animal.getStatus().equals("ADOPTED") || !adopterRepository.existsById(adopter_id)
-                                || !animalRepository.existsById(animal_id)) {
-                        throw new Exception("Hubo un error");
+                if (animal.getStatus().equals("ADOPTED")) {
+                        throw new IllegalStateException("El animal ya fue adoptado");
                 }
 
                 Adoption adopcion = Adoption.builder()
@@ -66,14 +66,15 @@ public class AdoptionService implements IAdoptionService {
         @Override
         public AdoptionResponseDTO aprobarSolicitud(long adoption_id) {
                 Adoption adoption = adoptionRepository.findById(adoption_id)
-                                .orElseThrow(() -> new Exception("Adopcion no encontrada"));
+                                .orElseThrow(() -> new EntityNotFoundException("Adopcion no encontrada"));
                 Animal animal = animalRepository.findById(adoption.getAnimal_id())
-                                .orElseThrow(() -> new Exception("Animal no encontrado"));
+                                .orElseThrow(() -> new EntityNotFoundException("Animal no encontrado"));
                 Adopter adopter = adopterRepository.findById(adoption.getAdopter_id())
-                                .orElseThrow(() -> new Exception("Adopter no encontrado"));
+                                .orElseThrow(() -> new EntityNotFoundException("Adopter no encontrado"));
 
                 if (adoption.getStatus().equals("APPROVED") || animal.getStatus().equals("ADOPTED")) {
-                        throw new Exception("La adopcion ya fue aprobado anteriormente o el animal ya fue adoptado");
+                        throw new EntityNotFoundException(
+                                        "La adopcion ya fue aprobado anteriormente o el animal ya fue adoptado");
                 }
 
                 adoption.setStatus("APPROVED");
@@ -97,7 +98,7 @@ public class AdoptionService implements IAdoptionService {
                                 "PENDING");
                 // Rechazar las demas solicitudes de esta adopcion que esten en pendiente
                 for (Adoption a : adopciones) {
-                        if (a.getId() != adoption.getId()) {
+                        if (!Objects.equals(a.getId(), adoption.getId())) {
                                 a.setStatus("REJECTED");
                                 a.setDecided_at(LocalDate.now());
                         }
