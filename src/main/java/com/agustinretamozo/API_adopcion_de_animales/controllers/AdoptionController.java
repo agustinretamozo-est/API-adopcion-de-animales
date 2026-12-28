@@ -34,7 +34,7 @@ public class AdoptionController {
     @PostMapping("/approve/{id}")
     public ResponseEntity<AdoptionResponseDTO> aprobarSolicitud(@PathVariable("id") Long id) {
         AdoptionResponseDTO adoptionAprobada = adoptionService.aprobarSolicitud(id);
-        return ResponseEntity.status(HttpStatus.CREATED).body(adoptionAprobada);
+        return ResponseEntity.ok(adoptionAprobada);
     }
 
 }

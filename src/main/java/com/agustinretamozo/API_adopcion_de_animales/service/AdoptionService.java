@@ -1,17 +1,12 @@
 package com.agustinretamozo.API_adopcion_de_animales.service;
 
 import com.agustinretamozo.API_adopcion_de_animales.repository.AuditLogRepository;
-
 import jakarta.persistence.EntityNotFoundException;
 import jakarta.transaction.Transactional;
-
 import java.time.LocalDate;
 import java.util.List;
 import java.util.Objects;
-
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
-
 import com.agustinretamozo.API_adopcion_de_animales.dto.AdoptionResponseDTO;
 import com.agustinretamozo.API_adopcion_de_animales.mapper.Mapper;
 import com.agustinretamozo.API_adopcion_de_animales.model.Adopter;
@@ -25,14 +20,18 @@ import com.agustinretamozo.API_adopcion_de_animales.repository.AnimalRepository;
 @Transactional
 @Service
 public class AdoptionService implements IAdoptionService {
-        @Autowired
-        AdoptionRepository adoptionRepository;
-        @Autowired
-        AdopterRepository adopterRepository;
-        @Autowired
-        AnimalRepository animalRepository;
-        @Autowired
-        AuditLogRepository auditLogRepository;
+        private final AdoptionRepository adoptionRepository;
+        private final AdopterRepository adopterRepository;
+        private final AnimalRepository animalRepository;
+        private final AuditLogRepository auditLogRepository;
+
+        public AdoptionService(AdoptionRepository adoptionRepository, AdopterRepository adopterRepository,
+                        AnimalRepository animalRepository, AuditLogRepository auditLogRepository) {
+                this.adoptionRepository = adoptionRepository;
+                this.adopterRepository = adopterRepository;
+                this.animalRepository = animalRepository;
+                this.auditLogRepository = auditLogRepository;
+        }
 
         @Override
         public List<AdoptionResponseDTO> traerAdopciones() {
@@ -46,7 +45,7 @@ public class AdoptionService implements IAdoptionService {
                 Adopter adopter = adopterRepository.findById(adopter_id)
                                 .orElseThrow(() -> new EntityNotFoundException("Adopter no encontrado"));
 
-                if (animal.getStatus().equals("ADOPTED")) {
+                if ("ADOPTED".equals(animal.getStatus())) {
                         throw new IllegalStateException("El animal ya fue adoptado");
                 }
 
@@ -72,8 +71,8 @@ public class AdoptionService implements IAdoptionService {
                 Adopter adopter = adopterRepository.findById(adoption.getAdopter_id())
                                 .orElseThrow(() -> new EntityNotFoundException("Adopter no encontrado"));
 
-                if (adoption.getStatus().equals("APPROVED") || animal.getStatus().equals("ADOPTED")) {
-                        throw new EntityNotFoundException(
+                if ("APPROVED".equals(adoption.getStatus()) || "ADOPTED".equals(animal.getStatus())) {
+                        throw new IllegalStateException(
                                         "La adopcion ya fue aprobado anteriormente o el animal ya fue adoptado");
                 }
 

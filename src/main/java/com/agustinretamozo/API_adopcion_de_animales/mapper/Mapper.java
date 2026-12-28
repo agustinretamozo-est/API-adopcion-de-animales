@@ -42,6 +42,7 @@ public final class Mapper {
                 .adopter_id(adoption.getAdopter_id())
                 .status(adoption.getStatus())
                 .decided_at(adoption.getDecided_at())
+                .submitted_at(adoption.getSubmitted_at())
                 .build();
     }
 
@@ -66,6 +67,7 @@ public final class Mapper {
                 .name(home.getName())
                 .active(home.isActive())
                 .capacity_free(home.getCapacity_free())
+                .capacity(home.getCapacity())
                 .build();
     }
 
