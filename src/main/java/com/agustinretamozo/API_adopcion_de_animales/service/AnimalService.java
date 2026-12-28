@@ -1,10 +1,7 @@
 package com.agustinretamozo.API_adopcion_de_animales.service;
 
 import java.util.List;
-
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
-
 import com.agustinretamozo.API_adopcion_de_animales.dto.AnimalRequestDTO;
 import com.agustinretamozo.API_adopcion_de_animales.dto.AnimalResponseDTO;
 import com.agustinretamozo.API_adopcion_de_animales.mapper.Mapper;
@@ -16,8 +13,11 @@ import jakarta.transaction.Transactional;
 @Transactional
 @Service
 public class AnimalService implements IAnimalService {
-    @Autowired
-    AnimalRepository animalRepository;
+    private final AnimalRepository animalRepository;
+
+    public AnimalService(AnimalRepository animalRepository) {
+        this.animalRepository = animalRepository;
+    }
 
     @Override
     public List<AnimalResponseDTO> traerAnimales() {
