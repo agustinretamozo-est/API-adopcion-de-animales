@@ -25,6 +25,7 @@ public class FosterHome {
     private long id;
     private String name;
     private long capacity;
+    private String adress;
     private long capacity_free;
     private boolean active;
     @OneToMany(mappedBy = "hogar_de_transito")
