@@ -1,5 +1,6 @@
 package com.agustinretamozo.API_adopcion_de_animales.service;
 
+import java.time.LocalDate;
 import java.util.List;
 import org.springframework.stereotype.Service;
 import com.agustinretamozo.API_adopcion_de_animales.dto.AnimalRequestDTO;
@@ -34,6 +35,8 @@ public class AnimalService implements IAnimalService {
                 .name(animalDto.name())
                 .species(animalDto.species())
                 .age(animalDto.age())
+                .created_at(LocalDate.now())
+                .status("AVAILABLE")
                 .build();
 
         Animal animalGuardado = animalRepository.save(animal);
