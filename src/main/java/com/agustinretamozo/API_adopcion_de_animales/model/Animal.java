@@ -1,6 +1,7 @@
 package com.agustinretamozo.API_adopcion_de_animales.model;
 
 import java.sql.Date;
+import java.time.LocalDate;
 
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -30,7 +31,7 @@ public class Animal {
     private String species;
     private int age;
     private String status;
-    private Date created_at;
+    private LocalDate created_at;
     @ManyToOne
     @JoinColumn(name = "foster_home_id")
     private FosterHome hogar_de_transito;
