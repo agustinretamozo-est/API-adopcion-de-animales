@@ -56,7 +56,6 @@ public class AdoptionService implements IAdoptionService {
                                 .submitted_at(LocalDate.now())
                                 .build();
                 Adoption adopcionGuardada = adoptionRepository.save(adopcion);
-
                 // Retorna un objeto de tipo AdopcionResponseDTO
                 return Mapper.toDto(adopcionGuardada);
         }
